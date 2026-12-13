@@ -1,0 +1,84 @@
+ШИФР 419999 ЗС5^
+EEВ1А3
+*NAME NEURON
+*NO LOAD LIST
+*CALL NOTLIS
+*FTN
+      PROGRAM MAIN
+      INTEGER W(15,3),X(15),M(3),V(3),P,Q,R,H
+      DATA M/21733,14498,22004/
+      DO 5 N=1,3
+      DO 5 I=1,15
+    5 W(I,N)=0
+      DO 90 J=1,12
+      NE=0
+      IH=1
+      IF(J.EQ.12) IH=16
+      DO 80 L=1,3
+      DO 80 H=1,IH
+      K=2**(5*(3-L))
+      DO 22 I=1,3
+      R=M(I)/K
+      DO 20 IB=1,5
+      P=5*I+1-IB
+      X(P)=2*(R-(R/2)*2)-1
+      IF(P.EQ.H-1) X(P)=-X(P)
+   20 R=R/2
+   22 CONTINUE
+      IF(J.EQ.1) PRINT 101,L,(X(I),I=1,15)
+      Q=1
+      DO 40 N=1,3
+      IS=0
+      DO 30 IT=1,15
+      IA=W(IT,N)
+      IX=X(IT)
+   30 IS=IS+IA*IX
+      V(N)=IS
+      IF(V(N).GT.V(Q)) Q=N
+   40 CONTINUE
+      IF(J.EQ.12) PRINT 102,L,H,Q,V
+      IF(Q.EQ.L) GO TO 80
+      NE=NE+1
+      IF(J.EQ.12) GO TO 80
+      W(1,L)=W(1,L)+X(1)
+      W(1,Q)=W(1,Q)-X(1)
+      W(2,L)=W(2,L)+X(2)
+      W(2,Q)=W(2,Q)-X(2)
+      W(3,L)=W(3,L)+X(3)
+      W(3,Q)=W(3,Q)-X(3)
+      W(4,L)=W(4,L)+X(4)
+      W(4,Q)=W(4,Q)-X(4)
+      W(5,L)=W(5,L)+X(5)
+      W(5,Q)=W(5,Q)-X(5)
+      W(6,L)=W(6,L)+X(6)
+      W(6,Q)=W(6,Q)-X(6)
+      W(7,L)=W(7,L)+X(7)
+      W(7,Q)=W(7,Q)-X(7)
+      W(8,L)=W(8,L)+X(8)
+      W(8,Q)=W(8,Q)-X(8)
+      W(9,L)=W(9,L)+X(9)
+      W(9,Q)=W(9,Q)-X(9)
+      W(10,L)=W(10,L)+X(10)
+      W(10,Q)=W(10,Q)-X(10)
+      W(11,L)=W(11,L)+X(11)
+      W(11,Q)=W(11,Q)-X(11)
+      W(12,L)=W(12,L)+X(12)
+      W(12,Q)=W(12,Q)-X(12)
+      W(13,L)=W(13,L)+X(13)
+      W(13,Q)=W(13,Q)-X(13)
+      W(14,L)=W(14,L)+X(14)
+      W(14,Q)=W(14,Q)-X(14)
+      W(15,L)=W(15,L)+X(15)
+      W(15,Q)=W(15,Q)-X(15)
+   80 CONTINUE
+   90 PRINT 100,J,NE
+      DO 95 N=1,3
+   95 PRINT 101,N,(W(I,N),I=1,15)
+  102 FORMAT(1X,5HSCORE,6I5)
+  100 FORMAT(1X,5HEPOCH,I4,6H ERROR,I4)
+  101 FORMAT(1X,5HCLASS,I3,15I4)
+      STOP
+      END
+*EXECUTE
+*END FILE
+ЕКОНЕЦ
